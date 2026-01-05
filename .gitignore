@@ -39,3 +39,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# IDEs
+.vscode/
+.idea/
+
+# local env files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# build/tool caches
+.turbo
+.parcel-cache
+.cache
+.next/cache
