@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Force transparent backgrounds for Electron gadget windows */
+html, body, #__next {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -19,8 +25,20 @@
   }
 }
 
-body {
-  background: var(--background);
+html, body {
+  overflow: hidden;
+  background: transparent !important;
+  background-color: transparent !important;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.scrollable-content {
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+::-webkit-scrollbar{
+  display: none;
 }

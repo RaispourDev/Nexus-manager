@@ -1,12 +1,17 @@
 {
   "name": "preview-project",
   "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.js",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "electron:gadget": "electron .",
+    "wait-and-electron": "wait-on http://localhost:3000 && electron .",
+    "dev:gadget": "concurrently -k \"pnpm dev\" \"pnpm run wait-and-electron\""
   },
   "dependencies": {
     "lucide-react": "0.562.0",
@@ -22,6 +27,9 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.4.14",
+    "concurrently": "^9.2.1",
+    "wait-on": "^7.0.1",
+    "electron": "^39.2.7",
     "eslint": "^9.39.2",
     "eslint-config-next": "16.1.1",
     "tailwindcss": "^4.1.18",
